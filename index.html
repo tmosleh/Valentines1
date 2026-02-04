@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💘</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb3c6, #ffe5ec);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      width: 420px;
+      position: relative; /* IMPORTANT */
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 15px 30px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      z-index: 2;
+      position: relative;
+    }
+
+    #no {
+      background-color: #ced4da;
+      position: absolute;
+      left: 140px;
+      top: 130px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+
+    .hearts {
+      font-size: 1.8rem;
+      margin-top: 10px;
+      animation: float 2s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Baby, will you be my Valentine? 💖</h1>
+    <button id="yes">YES 💘</button>
+    <button id="no">No 😢</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+
+    noBtn.addEventListener("mouseenter", () => {
+      const cardRect = card.getBoundingClientRect();
+      const x = Math.random() * (cardRect.width - noBtn.offsetWidth);
+      const y = Math.random() * (cardRect.height - noBtn.offsetHeight);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      card.innerHTML = `
+        <h1>Yay Baby 🥺💗</h1>
+        <p>I’m so happy it’s you. Always you.</p>
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="cute bear hug gif">
+        <div class="hearts">💗 💕 💞 💖</div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
